@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+release/
+.data/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.local
+public/fixtures/*.json
+!public/fixtures/small.json
