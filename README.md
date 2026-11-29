@@ -2,6 +2,8 @@
 
 Explore a repository as an interactive city. Files are buildings, folders are districts, and imports connect the structures. Lenses surface churn, complexity, coverage when available, and ownership. The timeline reconstructs how the repository evolved.
 
+**v1.0 is the runnable MVP.** The city, repository analysis, training modes, and change-impact checklist are available. More features are planned, and publication and hosted CI verification are still pending.
+
 ## Run locally
 
 Install Node.js 24 or 26, then run:
@@ -21,7 +23,10 @@ npm run typecheck
 npm test
 npx playwright install chromium
 npm run e2e
+npm run release
 ```
+
+`npm run release` writes `release/gitadel-1.0.0.tar.gz` and its SHA-256 checksum. Extract the archive and run `node scripts/serve.mjs --no-open` from the extracted directory. The bundled city and training run offline. `docker compose up --build` starts the full app, analysis API, and worker on `http://127.0.0.1:8787`.
 
 For a machine with software WebGL, set `PW_SOFTWARE_GL=1` for Playwright. Set `PW_ENFORCE_PERF=1` when measuring the large-city frame-rate target on a GPU. The functional large-city test runs with either setting.
 

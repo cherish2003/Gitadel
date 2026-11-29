@@ -11,9 +11,18 @@ Completed lifecycle work and verified outcomes.
 | 1 · Understand | Inspected the existing application modules, dependencies, entry points, tests, and packaging. | Shell file reads, `git ls-files`, source searches | Repository exploration and architecture audit | `gpt-6.1-sol` | Architecture and module boundaries recorded in `docs/source-audit.md`. |
 | 2 · Plan | Defined boundaries for contracts, analysis, ingestion, renderer, UI, and review logic; organized five verifiable delivery commits. | Source inspection, dependency tracing, documentation editing | System design and staged implementation | `gpt-6.1-sol` | Conventions and verification commands recorded in `AGENTS.md`. |
 | 3 · Build | Built the TypeScript/Vite scaffold, then integrated contracts, parser, ingestion, server, renderer, and UI modules adapted from the owner's existing project. Integrated the earlier Codex change-impact feature. | `npm run lint`, `npm run build` in isolated scaffold and implementation snapshots | Multi-file integration and production build | GPT-6 family (earlier implementation); `gpt-6.1-sol` (integration) | Both snapshots linted and built on Node.js 24. The implementation build emitted warnings from the Tree-sitter dependency. |
-| 4 · Test | Added Vitest and Playwright coverage for graph traversal, review checklist download, city rendering, building interiors, and browser repository ingestion. | `npm test`, `npm run typecheck`, `npm run lint`; Playwright Chromium with four selected scenarios | Test execution, browser automation, failure verification | `gpt-6.1-sol` | 91 tests in 12 files passed; typecheck and lint passed; four selected browser scenarios passed. |
-| 5 · Review | Inspected change-impact traversal, Markdown formatting, UI wiring, and related tests for cycles, duplicate test links, report bounds, and static-analysis limits. | `sed`, `rg`, source and test review | Cross-module code review and edge-case analysis | `gpt-6.1-sol` | The reviewed paths are covered by unit tests and the browser checklist scenario; no additional change was required. |
+| 4 · Test | Added Vitest and Playwright coverage for graph traversal, review checklist download, city rendering, building interiors, and browser repository ingestion. | `npm test`, `npm run typecheck`, `npm run lint`, full Playwright Chromium suite | Test execution and browser automation | `gpt-6.1-sol` | 91 tests in 12 files, 24 browser scenarios, typecheck, and lint passed after the identifier rename. |
+| 5 · Review | Inspected change-impact traversal and UI wiring for graph edge cases; renamed internal project identifiers across source, tests, docs, schemas, and browser hooks. | `sed`, `rg`, source review, `npm run schema`, tracked-file and archive scans | Cross-module review, scoped refactor, generated-contract validation | `gpt-6.1-sol` | Regenerated three schemas; no old identifiers remain in current tracked text, built assets, or the runnable archive. |
 | 6 · Document | Added local setup, architecture, contract, server, gameplay, and visual guides; corrected a stale file-role link and checked all local Markdown targets. | Markdown editing, Python link check | Technical documentation and cross-file validation | `gpt-6.1-sol` | 41 local links across nine Markdown files resolved. |
+
+## MVP and remaining stages
+
+Gitadel v1.0 is a runnable MVP. Feature development continues; the archive is a checkpoint, not the final project submission.
+
+| Stage | Status | Work verified so far | Remaining work |
+| :--- | :--- | :--- | :--- |
+| 7 · Ship | In progress | Built the v1.0 archive, verified its checksum, and ran the extracted app in local Chrome: 486 structures, 101 sampled colours, zero page errors. | Finish the intended feature scope and publish the required public repository when authorized. |
+| 8 · Automate | In progress | Added GitHub Actions and Docker configuration; parsed both YAML files and checked launcher and packager syntax. | Observe hosted CI after publication. Docker Compose could not run locally because the plugin is unavailable. |
 
 ## Model fit by stage
 
@@ -27,7 +36,11 @@ Preferred model and effort for future work, chosen by task complexity. Actual mo
 | 4 · Test | `gpt-6.2-sol` · medium | Run suites and diagnose failures at clear boundaries. |
 | 5 · Review | `gpt-6.2-astra` · high | Inspect graph behavior, edge cases, and cross-layer risks. |
 | 6 · Document | `gpt-6.2-sol` · low | Write and check setup instructions against working commands. |
+| 7 · Ship | `gpt-6.2-sol` · medium | Verify the public build and published setup instructions. |
+| 8 · Automate | `gpt-6.2-sol` · medium | Diagnose hosted CI and container runs. |
 
-## Release status
+## Version status
 
-The project remains local at the owner's request. No GitHub repository or deployment has been published.
+The runnable MVP archive is `release/gitadel-1.0.0.tar.gz`. SHA-256: `579b5d32f43e2f9e41695a566a8dc01f2f1d1e777b1ace9ba4c6237816dbf4c9`. The extracted app rendered 486 structures with 101 sampled colours and zero page errors. Development continues beyond v1.0.
+
+The project remains local at the owner's request. No GitHub repository or deployment has been published. Inspect the five lifecycle commits with `git log --oneline --reverse`.

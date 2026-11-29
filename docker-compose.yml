@@ -1,0 +1,30 @@
+# docker compose up --build  →  http://localhost:8787
+# The API serves the app and queues analyses; workers clone and analyze. Both share the SQLite database on the
+# volume. Scale analysis with: docker compose up --scale worker=3
+services:
+  api:
+    build: .
+    command: ["node", "--import", "tsx", "server/api.ts"]
+    ports:
+      - "127.0.0.1:${PORT:-8787}:8787"
+    environment:
+      DATA_DIR: /data
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    volumes:
+      - gitadel-data:/data
+    restart: unless-stopped
+
+  worker:
+    build: .
+    command: ["node", "--import", "tsx", "server/worker.ts"]
+    environment:
+      DATA_DIR: /data
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      HISTORY_DEPTH: ${HISTORY_DEPTH:-500}
+      MAX_REPO_MB: ${MAX_REPO_MB:-600}
+    volumes:
+      - gitadel-data:/data
+    restart: unless-stopped
+
+volumes:
+  gitadel-data:

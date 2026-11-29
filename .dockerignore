@@ -1,0 +1,11 @@
+node_modules
+dist
+release
+.data
+test-results
+playwright-report
+*.zip
+.git
+.vscode
+.env
+.env.*

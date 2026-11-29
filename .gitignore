@@ -3,7 +3,9 @@ dist/
 coverage/
 test-results/
 playwright-report/
-release/
+release/*
+!release/*.tar.gz
+!release/*.sha256
 .data/
 .DS_Store
 .env

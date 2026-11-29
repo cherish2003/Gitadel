@@ -23,7 +23,9 @@ Use Node.js 24 or 26 and npm. Git is required for the analysis server and its in
 | `npm test` | Run Vitest unit and integration tests. |
 | `npm run e2e` | Exercise the city and interactive workflows in Playwright Chromium. |
 | `npm run build` | Build production assets and workers. |
+| `npm start -- --no-open` | Serve the built release over HTTP. |
 | `npm run server` | Start the analysis API and worker processes. |
+| `npm run release` | Build and archive a runnable static release with a SHA-256 checksum. |
 
 Cover changes at their normal entry points. For a release, verify the production build in a browser and exercise the offline demo. Use strict TypeScript, explicit types at module boundaries, and the existing ESLint rules. Keep generated assets, local credentials, and test output out of source commits.
 

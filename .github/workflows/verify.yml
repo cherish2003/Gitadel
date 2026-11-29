@@ -1,0 +1,40 @@
+name: Verify and package
+
+'on':
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.node-version'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+        env:
+          PW_SOFTWARE_GL: '1'
+      - run: npm run release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gitadel-v1-build
+          path: |
+            release/*.tar.gz
+            release/*.sha256
+          if-no-files-found: error
