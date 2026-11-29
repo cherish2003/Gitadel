@@ -14,7 +14,10 @@
     "mock": "node --import tsx scripts/generate-mock.ts",
     "server": "node --import tsx server/main.ts",
     "server:api": "node --import tsx server/api.ts",
-    "server:worker": "node --import tsx server/worker.ts"
+    "server:worker": "node --import tsx server/worker.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@fontsource/lilita-one": "^5.3.0",
