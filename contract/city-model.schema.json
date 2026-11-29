@@ -1,0 +1,675 @@
+{
+  "$id": "urn:gitadel:schema:city-model:1.3",
+  "title": "CityModel",
+  "description": "Input contract for the Gitadel visualization engine. Produced by repository analysis.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\.\\d+$"
+    },
+    "repo": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string"
+        },
+        "defaultBranch": {
+          "default": "main",
+          "type": "string"
+        },
+        "headSha": {
+          "type": "string"
+        },
+        "generatedAt": {
+          "type": "string"
+        },
+        "languages": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "detailUrl": {
+          "type": "string"
+        },
+        "puzzlesUrl": {
+          "type": "string"
+        },
+        "synthetic": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "owner",
+        "name",
+        "generatedAt"
+      ]
+    },
+    "contributors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "login": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
+        },
+        "required": [
+          "id",
+          "login"
+        ]
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parentId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "dir",
+              "file"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "parentId",
+          "path",
+          "name",
+          "kind"
+        ]
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "loc": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "lineCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "complexity": {
+            "type": "number",
+            "minimum": 0
+          },
+          "language": {
+            "default": "Other",
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "entry",
+              "source",
+              "test",
+              "config",
+              "docs",
+              "asset",
+              "build",
+              "manifest",
+              "vendored",
+              "generated"
+            ]
+          },
+          "vendored": {
+            "type": "boolean"
+          },
+          "generated": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "lastModifiedAt": {
+            "type": "string"
+          },
+          "commitCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "churn30": {
+            "default": 0,
+            "type": "number",
+            "minimum": 0
+          },
+          "churn90": {
+            "default": 0,
+            "type": "number",
+            "minimum": 0
+          },
+          "authors": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "contributorId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "share": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "contributorId",
+                "share"
+              ]
+            }
+          },
+          "coverage": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "debt": {
+            "type": "object",
+            "properties": {
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "breakdown": {
+                "type": "object",
+                "properties": {
+                  "complexity": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "duplication": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "todos": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "lint": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "outdatedDeps": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "missingTests": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "smells": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "complexity",
+                  "duplication",
+                  "todos",
+                  "lint",
+                  "outdatedDeps",
+                  "missingTests",
+                  "smells"
+                ]
+              }
+            },
+            "required": [
+              "score",
+              "breakdown"
+            ]
+          },
+          "symbols": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "name": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "function",
+                    "method",
+                    "constructor",
+                    "class",
+                    "test",
+                    "suite"
+                  ]
+                },
+                "lines": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "parentId": {
+                  "type": "string"
+                },
+                "complexity": {
+                  "default": 1,
+                  "type": "number",
+                  "minimum": 0
+                },
+                "maxNesting": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "exported": {
+                  "default": false,
+                  "type": "boolean"
+                },
+                "coverage": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "lintIssues": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "todos": {
+                  "default": 0,
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "lastModifiedAt": {
+                  "type": "string"
+                },
+                "unused": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "lines"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "loc",
+          "complexity",
+          "createdAt",
+          "lastModifiedAt",
+          "commitCount",
+          "debt"
+        ]
+      }
+    },
+    "edges": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "import",
+              "test",
+              "runtime"
+            ]
+          },
+          "weight": {
+            "default": 1,
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "kind"
+        ]
+      }
+    },
+    "history": {
+      "type": "object",
+      "properties": {
+        "commits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sha": {
+                "type": "string",
+                "minLength": 1
+              },
+              "time": {
+                "type": "string"
+              },
+              "authorId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sha",
+              "time",
+              "authorId"
+            ]
+          }
+        },
+        "keyframes": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "commitIndex": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "loc": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "complexity": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "debt": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "coverage": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "commitCount": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "loc",
+                    "complexity",
+                    "debt"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "commitIndex",
+              "files"
+            ]
+          }
+        },
+        "deltas": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "commitIndex": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "op": {
+                      "type": "string",
+                      "enum": [
+                        "add",
+                        "modify",
+                        "delete"
+                      ]
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "loc": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "complexity": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "debt": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "coverage": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "op"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "commitIndex",
+              "changes"
+            ]
+          }
+        }
+      },
+      "required": [
+        "commits"
+      ]
+    },
+    "activity": {
+      "type": "object",
+      "properties": {
+        "pullRequests": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "number": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "title": {
+                "type": "string"
+              },
+              "authorId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string"
+              },
+              "state": {
+                "default": "open",
+                "type": "string",
+                "enum": [
+                  "open",
+                  "draft"
+                ]
+              },
+              "fileIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "number",
+              "title",
+              "authorId",
+              "fileIds"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "repo",
+    "contributors",
+    "nodes",
+    "files"
+  ]
+}

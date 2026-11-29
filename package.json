@@ -9,7 +9,12 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "schema": "node --import tsx scripts/export-schema.ts",
+    "mock": "node --import tsx scripts/generate-mock.ts",
+    "server": "node --import tsx server/main.ts",
+    "server:api": "node --import tsx server/api.ts",
+    "server:worker": "node --import tsx server/worker.ts"
   },
   "dependencies": {
     "@fontsource/lilita-one": "^5.3.0",

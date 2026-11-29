@@ -10,7 +10,7 @@ Completed lifecycle work and verified outcomes.
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 · Understand | Inspected the existing application modules, dependencies, entry points, tests, and packaging. | Shell file reads, `git ls-files`, source searches | Repository exploration and architecture audit | `gpt-6.1-sol` | Architecture and module boundaries recorded in `docs/source-audit.md`. |
 | 2 · Plan | Defined boundaries for contracts, analysis, ingestion, renderer, UI, and review logic; organized five verifiable delivery commits. | Source inspection, dependency tracing, documentation editing | System design and staged implementation | `gpt-6.1-sol` | Conventions and verification commands recorded in `AGENTS.md`. |
-| 3 · Build | Created a minimal TypeScript/Vite scaffold and browser entry point. | `npm run lint`, `npm run build` in the isolated scaffold snapshot | Multi-file scaffolding and build execution | `gpt-6.1-sol` | Both commands passed on Node.js 24. |
+| 3 · Build | Built the TypeScript/Vite scaffold, then integrated contracts, parser, ingestion, server, renderer, and UI modules adapted from the owner's existing project. Integrated the earlier Codex change-impact feature. | `npm run lint`, `npm run build` in isolated scaffold and implementation snapshots | Multi-file integration and production build | GPT-6 family (earlier implementation); `gpt-6.1-sol` (integration) | Both snapshots linted and built on Node.js 24. The implementation build emitted warnings from the Tree-sitter dependency. |
 
 ## Model fit by stage
 
