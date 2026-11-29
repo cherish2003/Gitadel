@@ -1,0 +1,43 @@
+# Gitadel
+
+Explore a repository as an interactive city. Files are buildings, folders are districts, and imports connect the structures. Lenses surface churn, complexity, coverage when available, and ownership. The timeline reconstructs how the repository evolved.
+
+## Run locally
+
+Install Node.js 24 or 26, then run:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the Vite URL to explore a built-in demo. Use **Open repo** to analyze a GitHub repository or drop a compatible CityModel JSON file onto the city. Run `npm run server` in a second terminal for Git-backed analysis with a deeper history window. The analysis path reads source and Git history.
+
+## Build and verify
+
+```sh
+npm run lint
+npm run typecheck
+npm test
+npx playwright install chromium
+npm run e2e
+```
+
+For a machine with software WebGL, set `PW_SOFTWARE_GL=1` for Playwright. Set `PW_ENFORCE_PERF=1` when measuring the large-city frame-rate target on a GPU. The functional large-city test runs with either setting.
+
+## Explore and practice
+
+- Search for a file with **Ctrl+K** or **⌘K**. Select its building to inspect the file and open its function-level view.
+- Expand **Change impact** in the file inspector to see downstream files, candidate tests, and how each one connects to the selected file. Download a Markdown checklist for review.
+- Change the lens to see a different signal. Use the timeline to replay snapshots of the city.
+- Try **Training** for Bug Hunt and Blast Radius, **Defend** for test-writing exercises, or **Siege** and **Raid** for release planning and weak test links.
+
+Static import resolution, parse support, test links, and history depend on the input. Gitadel reports inferred test relationships and actual coverage separately.
+
+## Project details
+
+- [Model and data contract](docs/contract.md)
+- [Analysis API and configuration](docs/server.md)
+- [Visual language](docs/visual-language.md)
+- [Siege and Raid mechanics](docs/siege.md)
+- [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md)

@@ -1,15 +1,35 @@
 # Gitadel agent instructions
 
-Gitadel maps software repositories to an interactive city. The Codex evidence pack records completed work and verification.
+Gitadel maps software repositories to an interactive city for architecture exploration and engineering training. The [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md) records lifecycle milestones and verification results.
 
 ## Repository boundaries
 
-Keep contracts independent of parsing and rendering. Keep analysis logic independent of React and Three.js. Use stable file IDs when connecting graph data to the city. Keep training rules separate from UI controllers.
+- Record significant implementation decisions and preserve applicable dependency notices.
+- Use one TypeScript project. Keep contracts and file classification independent of the analyzer and renderer. The analyzer accepts repository snapshots. Git, GitHub, and worker adapters supply those snapshots.
+- Keep analysis and review rules independent of React, Three.js, the network, and GPU data. Use stable file IDs at the analysis boundary and translate them to building indices in the city adapter. Keep training and game rules separate from their UI and rendering controllers.
+- Keep React state and input handling in the app. The Three.js engine owns the scene lifecycle, picking, and visual effects. Preserve worker cancellation, progress delivery, and disposal when changing their integration.
+- Document limits of static analysis. Label inferred test links as candidates and surface unresolved files and edges. Use deterministic local fixtures for tests and demos.
 
 ## Build and verification
 
-Use Node.js 24 or 26 and npm. Run `npm ci`, `npm run lint`, `npm run typecheck`, and `npm run build` for the scaffold. Extend checks as the application modules and tests are added.
+Use Node.js 24 or 26 and npm. Git is required for the analysis server and its integration tests. Install Chromium with `npx playwright install chromium` for browser checks.
 
-## Agent workflow
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install dependencies from the committed lockfile. |
+| `npm run dev` | Start the local Vite development server. |
+| `npm run lint` | Check source with ESLint. |
+| `npm run typecheck` | Check the TypeScript project. |
+| `npm test` | Run Vitest unit and integration tests. |
+| `npm run e2e` | Exercise the city and interactive workflows in Playwright Chromium. |
+| `npm run build` | Build production assets and workers. |
+| `npm run server` | Start the analysis API and worker processes. |
 
-Use the eight challenge stages: Understand, Plan, Build, Test, Review, Document, Ship, and Automate. Record only completed work, actual tool commands, observed results, and the model used in `CODEX_EVIDENCE_PACK.md`. Label preferred model choices separately from model usage. Preserve applicable dependency notices and avoid committing credentials or generated output.
+Cover changes at their normal entry points. For a release, verify the production build in a browser and exercise the offline demo. Use strict TypeScript, explicit types at module boundaries, and the existing ESLint rules. Keep generated assets, local credentials, and test output out of source commits.
+
+## Codex evidence
+
+- Update the relevant lifecycle stage in [CODEX_EVIDENCE_PACK.md](CODEX_EVIDENCE_PACK.md) after implementation or verification work. Include affected files, observed results, and meaningful recovery steps.
+- Record the model and tools actually used. Label preferred models and effort levels as recommendations; do not present them as session telemetry.
+- Use the challenge stages in order — Understand, Plan, Build, Test, Review, Document, Ship, and Automate — and record completed work accurately.
+- Keep lifecycle commits scoped to completed work and observed verification. Preserve accurate provenance when adapting existing code.

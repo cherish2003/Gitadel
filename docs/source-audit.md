@@ -12,7 +12,7 @@ The baseline is an unpacked v0.3.0 project snapshot with 109 TypeScript and TSX 
 | `src/analyzer/build.ts` | `02f6d28c977ec07c9e0d431e43a36fba7e639385101db2402ef341aaf434f229` |
 | `src/engine/CityEngine.ts` | `78d67bb72f3c4a9ae6293a08ecf3755b3bde3d3ede81dae922a39606a0bb159f` |
 
-`node --check scripts/serve.mjs` passed on Node v26.7.0. All four local references in `dist/index.html` resolved to files in the existing build. The snapshot had no installed `node_modules` at audit time. A clean dependency install, rebuild, browser run, and test baseline remain for the import and verification stages.
+`node --check scripts/serve.mjs` passed on Node v26.7.0. All four local references in `dist/index.html` resolved to files in the existing build. The snapshot had no installed `node_modules` at audit time. Later build and test results are recorded in the [Codex Evidence Pack](../CODEX_EVIDENCE_PACK.md).
 
 ## Architecture and entry points
 
