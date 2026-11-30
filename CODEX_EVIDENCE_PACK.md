@@ -44,3 +44,9 @@ Preferred model and effort for future work, chosen by task complexity. Actual mo
 The runnable MVP archive is `release/gitadel-1.0.0.tar.gz`. SHA-256: `579b5d32f43e2f9e41695a566a8dc01f2f1d1e777b1ace9ba4c6237816dbf4c9`. The extracted app rendered 486 structures with 101 sampled colours and zero page errors. Development continues beyond v1.0.
 
 The project remains local at the owner's request. No GitHub repository or deployment has been published. Inspect the five lifecycle commits with `git log --oneline --reverse`.
+
+## Development after the MVP
+
+| Stage | Completed work | Codex capability and tools | Model used | Verification |
+| :--- | :--- | :--- | :--- | :--- |
+| 2 · Plan; 6 · Document | Created five project skills for visual mapping, rendering, repository data, simulations, and cross-layer feature delivery. Linked them from `AGENTS.md` so future feature work can start at the right boundary. | Source exploration, design synthesis, multi-file editing, Ruby YAML parsing, local link check | GPT-6 family; exact serving variant not exposed in this session | Five skill frontmatters parsed; names and descriptions checked; all `AGENTS.md` skill links resolved; `git diff --check` passed. The bundled validator could not run because Python YAML is unavailable. |

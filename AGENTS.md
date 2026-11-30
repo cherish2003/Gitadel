@@ -10,6 +10,20 @@ Gitadel maps software repositories to an interactive city for architecture explo
 - Keep React state and input handling in the app. The Three.js engine owns the scene lifecycle, picking, and visual effects. Preserve worker cancellation, progress delivery, and disposal when changing their integration.
 - Document limits of static analysis. Label inferred test links as candidates and surface unresolved files and edges. Use deterministic local fixtures for tests and demos.
 
+## Project skills
+
+Read the matching repository skill before planning or implementing a feature. These skills live in `skills/` so they travel with the project:
+
+| Work | Skill |
+| --- | --- |
+| Choose a visual cue and implement its mapping | [gitadel-visual-design](skills/gitadel-visual-design/SKILL.md) |
+| Change layout, workers, WebGL rendering, or performance | [gitadel-render-engine](skills/gitadel-render-engine/SKILL.md) |
+| Change repository analysis, ingestion, or data contracts | [gitadel-repository-domain](skills/gitadel-repository-domain/SKILL.md) |
+| Change training, Defend, Siege, or Raid rules | [gitadel-simulation-design](skills/gitadel-simulation-design/SKILL.md) |
+| Deliver a feature across multiple layers | [gitadel-feature-slice](skills/gitadel-feature-slice/SKILL.md) |
+
+Use the focused skill for the main risk and the feature-slice skill when the work crosses layer boundaries. Skills guide the work; they do not grant permission to publish or expand the user's requested scope.
+
 ## Build and verification
 
 Use Node.js 24 or 26 and npm. Git is required for the analysis server and its integration tests. Install Chromium with `npx playwright install chromium` for browser checks.

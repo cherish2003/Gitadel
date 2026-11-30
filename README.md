@@ -41,6 +41,7 @@ Static import resolution, parse support, test links, and history depend on the i
 
 ## Project details
 
+- [Agent workflow and project skills](AGENTS.md)
 - [Model and data contract](docs/contract.md)
 - [Analysis API and configuration](docs/server.md)
 - [Visual language](docs/visual-language.md)
