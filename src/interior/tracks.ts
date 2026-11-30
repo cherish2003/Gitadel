@@ -268,6 +268,18 @@ export function stationsOnLines(layout: TrackLayout, lines: Iterable<number>): S
   return out;
 }
 
+/** One reached line per station, sorted for reading rather than execution. */
+export function traceClues(layout: TrackLayout, lines: ReadonlySet<number>) {
+  if (!lines.size) return [];
+  return layout.stations.flatMap((station) => {
+    if (station.kind === 'entry' || station.kind === 'exit') return [];
+    for (let line = station.from; line <= station.to; line++) {
+      if (lines.has(line)) return [{ node: station.node, line }];
+    }
+    return [];
+  }).sort((a, b) => a.line - b.line);
+}
+
 /** How suspicious a station on the failing route is: 1 = passing tests never run it, falling the more they do. */
 export function suspicion(passingHits: number | undefined): number {
   return passingHits === undefined ? 0.5 : 1 / (1 + Math.log1p(passingHits));

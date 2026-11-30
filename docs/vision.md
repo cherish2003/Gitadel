@@ -103,9 +103,9 @@ puzzle has a true answer, taken from what actually happened, so grading is fair 
 - **The setup:** a bug report, the way a user or CI would write it: a title, a symptom, an error message, a stack
   trace and the failing test.
 - **The play:** follow the clues through the city (stack frames, the failing test's tower, what it depends on), walk
-  into buildings, and read the code. Inside the right building, a **magenta route** on the tracks shows where the
-  failing test went. It stops where the error surfaced; the bug is earlier on the route, and stations the passing
-  tests never reach are the prime suspects. Select a station and **accuse** it. Three guesses.
+  into buildings, and read the code. Magenta marks show which lines the failing run reached. Browse those clues
+  in source order, compare them with passing test coverage, and jump to the symptom when a stack frame provides
+  its line. Select a station and **accuse** it. Three guesses.
 - **Difficulty:** *easy* gives a stack trace with the line where the failure surfaced (practice reading traces and
   working backwards); *medium* gives only the function, with several dark stations on the failing route; *hard*
   gives only the failing test. Reports describe the symptom by feature, never the function or variable at fault.
@@ -279,3 +279,13 @@ npm run dev
 | `/?preset=small&puzzle=daily` | Today's puzzle |
 | `/?preset=small&puzzle=bug-hunt-01` | A specific puzzle (ids are listed in the training grounds) |
 | `/?defend` | The Defend campaign |
+
+## Next version: tactical coding through play
+
+The player directs software development through tactical decisions. The system implements those decisions as code; the player reads the resulting behavior and chooses the next move. The goal is an engaging strategy game with meaningful wins, setbacks, and mastery, like chess. The removed shipping repair prototype did not meet this goal: choosing operators and return values reduced play to a fixed exercise.
+
+The intended loop is **inspect the position → choose a move → generate and verify the change → see consequences → respond**. The repository city is the board. Moves might isolate a fragile dependency, introduce a cache, strengthen a boundary, or invest in tests. Each move should have a visible purpose, cost, and tradeoff. For example, caching could improve response time but introduce stale data; the next decision concerns freshness and invalidation. Code is a visible result of the move, while the player acts through the board.
+
+A match needs a concrete objective, limited resources, changing conditions, and several viable strategies. Winning should reward achieving the objective while preserving correctness within declared constraints. Achievements should reflect demonstrated decisions and outcomes, with a replay explaining why a strategy worked. Any simulated outcomes must be distinguished from results measured by running tests or benchmarks.
+
+This is the direction for the next implementation, not a completed feature. The next playable slice should demonstrate a sequence of consequential moves, generated code changes, verification, and a meaningful win/loss condition. Existing Siege and Raid offer foundations to evaluate; their current simulated moves must not be presented as already generating real code.

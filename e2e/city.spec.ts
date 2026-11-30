@@ -218,9 +218,32 @@ test('training: hunt a bug along the failing route, with a wrong guess first', a
   else await page.evaluate((b) => (window as unknown as { __gitadelApp: AppHandle }).__gitadelApp.actions.enterBuilding(b), target);
   await expect(page.getByTestId('interior')).toBeVisible();
   await expect.poll(() => app(page, ({ useApp }) => useApp.getState().interior?.building)).toBe(target);
-  // the failing test's route is drawn on the tracks
+  // Failing-run coverage marks clues without implying an execution sequence.
   await app(page, ({ useApp, actions }) => actions.selectFloor(useApp.getState().session.puzzle.bugHunt.symbolId));
   await expect(page.locator('.tc-route-ring').first()).toBeVisible();
+  await expect(page.locator('.tc-route')).toHaveCount(0);
+  const clues = page.getByRole('region', { name: 'Bug Hunt clues' });
+  const previous = clues.getByRole('button', { name: 'Previous clue' });
+  const next = clues.getByRole('button', { name: 'Next clue' });
+  const position = clues.getByRole('status');
+  await expect(previous).toBeDisabled();
+  await next.click();
+  await expect(position).toHaveText(/Clue 1 of \d+ · line \d+/);
+  const firstClue = await page.locator('.tc-row[data-focus][data-route]').getAttribute('data-line');
+  expect(firstClue).toBeTruthy();
+  await next.click();
+  await expect(position).toHaveText(/Clue 2 of \d+ · line \d+/);
+  await previous.click();
+  await expect(page.locator('.tc-row[data-focus][data-route]')).toHaveAttribute('data-line', firstClue!);
+  await expect(page.getByTestId('fix-diff')).toHaveCount(0);
+  const symptom = clues.getByRole('button', { name: /Error surfaced here/ });
+  if (withLine) {
+    await symptom.click();
+    await expect(page.locator('.tc-row[data-focus] .tc-symptom')).toBeVisible();
+    await expect(page.getByTestId('station-card')).toContainText('The stack trace points here');
+  } else {
+    await expect(symptom).toHaveCount(0);
+  }
   // accuse another station of the same function
   await app(page, ({ useApp, actions }) => {
     const st = useApp.getState();

@@ -7,7 +7,7 @@ import type { CityData } from '../../engine/data/types';
 import { languageColor } from '../../engine/mapping/visual';
 import { BADGE_INFO, floorsOf, type Floor } from '../../interior/floors';
 import { FAILING_TEST_COLOR, RUN_COLORS, STATION_COLORS, STATION_LABELS, coverageColor } from '../../interior/palette';
-import { layoutTracks, stationAtLine, stationsOnLines, suspicion, type TrackLayout } from '../../interior/tracks';
+import { layoutTracks, stationAtLine, suspicion, traceClues, type TrackLayout } from '../../interior/tracks';
 import { MissionPanel } from '../Training';
 import { basename, dirname, fmtNum, fmtPct, langMark } from '../format';
 import { Cutaway } from './Cutaway';
@@ -119,15 +119,20 @@ function InteriorBody({ data, it, detail, session }: { data: CityData; it: Inter
   // Bug Hunt layers: only inside the building the puzzle is about
   const bh = session?.puzzle.kind === 'bug-hunt' && buildingOf(session.puzzle.bugHunt.fileId) === it.building ? session.puzzle.bugHunt : null;
   const revealed = !!bh && session?.status === 'done';
+  const frame = bh?.report.stack[0];
+  const sameFile = frame && (frame.fileId ? frame.fileId === bh?.fileId : frame.path === data.files.paths[it.building]);
+  const symptomLine = sameFile && frame?.line && frame.line >= layout.first && frame.line <= layout.last ? frame.line : undefined;
+  const traceLines = useMemo(() => new Set(bh?.failingTrace), [bh]);
+  const clues = useMemo(() => traceClues(layout, traceLines), [layout, traceLines]);
   const overlay = useMemo<TracksOverlay | undefined>(() => {
     if (!bh || !session) return undefined;
-    const route = stationsOnLines(layout, bh.failingTrace);
-    const o: TracksOverlay = { route: { stations: route, color: FAILING_TEST_COLOR } };
+    const route = new Set(clues.map((clue) => clue.node));
+    const o: TracksOverlay = { route: { stations: route, color: FAILING_TEST_COLOR, coveredLines: traceLines }, symptomLine };
     if (session.hints.includes('lens')) o.suspicion = new Map([...route].map((n) => [n, suspicion(layout.stations.find((s) => s.node === n)?.hits)]));
     o.crossed = new Set(session.accused.filter((a) => a.symbolId === it.symbol && a.nodeId).map((a) => a.nodeId!));
     if (revealed && it.symbol === bh.symbolId) o.bug = { node: bh.nodeId ?? stationAtLine(layout, bh.line)?.node ?? null, line: bh.line };
     return o;
-  }, [bh, session, layout, revealed, it.symbol]);
+  }, [bh, session, layout, revealed, it.symbol, clues, traceLines, symptomLine]);
   const marks = useMemo(() => {
     const m = new Map<string, string>();
     if (!bh || !session) return m;
@@ -151,13 +156,46 @@ function InteriorBody({ data, it, detail, session }: { data: CityData; it: Inter
         {floor ? <FloorHeader floor={floor} /> : <div className="floor-head"><b>{basename(data.files.paths[it.building])}</b><span>whole file</span></div>}
         {it.warnings.length ? <div className="int-warn">{it.warnings[0]}</div> : null}
         {!detail.source ? <div className="int-warn">This data source sends no source text: only the structure is shown.</div> : null}
+        {bh && (clues.length > 0 || symptomLine !== undefined) ? (
+          <ClueBar clues={clues} layout={layout} selected={node} symptomLine={symptomLine} />
+        ) : null}
         <TracksCode layout={layout} source={detail.source} coverage={detail.coverage} issues={detail.issues} selected={node} focusLine={it.line} onSelect={selectStation} overlay={overlay} />
       </main>
       <aside className="interior-right">
         {session ? <MissionPanel /> : null}
-        <StationCard layout={layout} node={node} sym={sym} it={it} bug={bh && revealed ? bh : null} hunting={!!session && session.puzzle.kind === 'bug-hunt' && session.status === 'playing'} />
+        <StationCard layout={layout} node={node} sym={sym} it={it} bug={bh && revealed ? bh : null} symptomSelected={symptomLine !== undefined && it.line === symptomLine} hunting={!!session && session.puzzle.kind === 'bug-hunt' && session.status === 'playing'} />
       </aside>
     </div>
+  );
+}
+
+function ClueBar({ clues, layout, selected, symptomLine }: {
+  clues: ReturnType<typeof traceClues>;
+  layout: TrackLayout;
+  selected: string | null;
+  symptomLine?: number;
+}) {
+  const index = clues.findIndex((clue) => clue.node === selected);
+  const go = (i: number) => selectStation(clues[i].node, clues[i].line);
+  return (
+    <section className="clue-bar" aria-label="Bug Hunt clues">
+      {clues.length > 0 ? (
+        <div className="clue-controls">
+          <span className="clue-caption">
+            <b>Failing test clues</b>
+            <span>Source order</span>
+          </span>
+          <button type="button" className="hud-btn" disabled={index <= 0} onClick={() => go(index - 1)}>Previous clue</button>
+          <button type="button" className="hud-btn" disabled={index === clues.length - 1} onClick={() => go(index + 1)}>Next clue</button>
+          <span role="status">{index >= 0 ? `Clue ${index + 1} of ${clues.length} · line ${clues[index].line}` : `${clues.length} clues on this floor`}</span>
+        </div>
+      ) : null}
+      {symptomLine !== undefined ? (
+        <button type="button" className="hud-btn clue-symptom" onClick={() => selectStation(stationAtLine(layout, symptomLine)?.node ?? null, symptomLine)}>
+          Error surfaced here · line {symptomLine}
+        </button>
+      ) : null}
+    </section>
   );
 }
 
@@ -192,6 +230,7 @@ function StationCard({
   it,
   bug,
   hunting,
+  symptomSelected,
 }: {
   layout: TrackLayout;
   node: string | null;
@@ -199,6 +238,7 @@ function StationCard({
   it: InteriorState;
   bug: { symbolId: string; nodeId?: string; line: number; fix: { line: number; before: string; after: string }[] } | null;
   hunting: boolean;
+  symptomSelected: boolean;
 }) {
   const st = node ? layout.stations.find((s) => s.node === node) : undefined;
   const calls = sym?.calls ?? [];
@@ -206,6 +246,7 @@ function StationCard({
   const bugHere = !!bug && sym?.id === bug.symbolId && !!st && (st.node === bug.nodeId || (bug.line >= st.from && bug.line <= st.to));
   return (
     <section className="station-card" data-testid="station-card">
+      {symptomSelected ? <p className="station-symptom">The stack trace points here. Check the other clues for what caused the error.</p> : null}
       {st ? (
         <div className="station-info" style={{ borderColor: STATION_COLORS[st.kind] }} data-testid="room-info">
           <b style={{ color: STATION_COLORS[st.kind] }}>{STATION_LABELS[st.kind]}</b>

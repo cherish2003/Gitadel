@@ -12,7 +12,9 @@ const OVERSCAN = 12;
 /** Game layers drawn over the tracks. */
 export interface TracksOverlay {
   /** A highlighted route: the failing test (Bug Hunt) or one test train (Defend). */
-  route?: { stations: Set<string>; color: string };
+  route?: { stations: Set<string>; color: string; coveredLines?: ReadonlySet<number> };
+  /** Symptom line supplied by the report's stack frame. */
+  symptomLine?: number;
   /** 0..1 suspicion glow per station (Bug Hunt lens). */
   suspicion?: Map<string, number>;
   /** Stations crossed out (wrong accusations). */
@@ -113,6 +115,7 @@ export function TracksCode({ layout, source, coverage, issues, selected, focusLi
     return m;
   }, [issues]);
   const routeLines = useMemo(() => {
+    if (route?.coveredLines) return route.coveredLines;
     const set = new Set<number>();
     if (route) for (const s of layout.stations) if (route.stations.has(s.node)) for (let l = s.from; l <= s.to; l++) set.add(l);
     return set;
@@ -128,7 +131,7 @@ export function TracksCode({ layout, source, coverage, issues, selected, focusLi
   }, []);
 
   // keep the selected station / focused line in view
-  const target = sel ? sel.from : focusLine && focusLine >= first && focusLine <= last ? focusLine : 0;
+  const target = focusLine && focusLine >= first && focusLine <= last ? focusLine : (sel?.from ?? 0);
   useEffect(() => {
     const el = scroller.current;
     if (!el || !target) return;
@@ -154,6 +157,7 @@ export function TracksCode({ layout, source, coverage, issues, selected, focusLi
         className="tc-row"
         style={{ top: i * ROW_H }}
         data-sel={inSel || undefined}
+        data-focus={focusLine === line || undefined}
         data-route={routeLines.has(line) || undefined}
         data-bug={isBug || undefined}
         data-line={line}
@@ -171,6 +175,7 @@ export function TracksCode({ layout, source, coverage, issues, selected, focusLi
           </span>
         ) : null}
         {overlay?.markers?.get(line) ?? null}
+        {overlay?.symptomLine === line ? <span className="tc-symptom" title="Error surfaced here" aria-label="Error surfaced here">!</span> : null}
       </div>,
     );
   }
@@ -192,7 +197,7 @@ export function TracksCode({ layout, source, coverage, issues, selected, focusLi
           {layout.tracks.map((t) => (
             <path key={t.key} d={railPath(t, y)} className="tc-rail" data-state={t.state} data-kind={t.kind} stroke={RUN_COLORS[t.state]} />
           ))}
-          {route
+          {route && !route.coveredLines
             ? layout.tracks
                 .filter((t) => route.stations.has(t.from) && route.stations.has(t.to))
                 .map((t) => <path key={`r${t.key}`} d={railPath(t, y)} className="tc-route" stroke={routeColor} />)

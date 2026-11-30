@@ -196,7 +196,8 @@ Puzzle visuals (see [vision.md](vision.md) for how the puzzles play):
 | Green flag + arc from the epicenter | Reveal: affected building you found |
 | Red flag + arc | Reveal: affected building you missed |
 | Grey cross | Reveal: building you marked that was not affected, or a wrongly accused station on the tracks |
-| Magenta route (rings on the stations, animated rail, marked lines) | Bug Hunt: where the failing test went. It stops where the error surfaced, which is where the stack trace points; the bug is earlier on the route. |
+| Magenta station rings and line marks | Bug Hunt: stations that overlap failing-run coverage and the exact lines reached. Previous and Next clue browse the current floor in source order. The coverage records reached lines without an execution sequence. |
+| Amber exclamation mark and “Error surfaced here” button | Bug Hunt: the line named by the top stack frame, when that frame belongs to the file and the line is visible on the current floor. The bug reveal uses a separate red marker. |
 | Magenta glow (suspicion lens hint) | Stations on the failing route, brighter when passing tests rarely or never reach them |
 | ✕ on a floor | A floor where you accused a station |
 | Pulsing red ring, red line, 🐞 floor | Bug Hunt reveal: the station the fix changed, with the fix diff in the station card |

@@ -1135,11 +1135,47 @@ button.hud-chip:hover {
   scrollbar-width: thin;
 }
 .interior-main {
-  display: grid;
-  grid-template-rows: auto auto auto minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: 8px;
   min-height: 0;
   min-width: 0;
+}
+.interior-main > .tc-scroll {
+  flex: 1;
+}
+.clue-bar,
+.clue-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+.clue-bar {
+  padding: 6px 8px;
+  border: 1px solid var(--hud-edge);
+  border-left: 3px solid #ff4fd8;
+  background: rgb(10 16 30 / 0.88);
+  font-size: 10px;
+}
+.clue-caption {
+  display: grid;
+  gap: 2px;
+}
+.clue-caption > span,
+.clue-controls > [role='status'] {
+  color: var(--muted);
+}
+.clue-symptom,
+.station-symptom {
+  color: #ffd395;
+}
+.station-symptom {
+  margin: 0;
+  padding: 6px 8px;
+  border-left: 2px solid #ffd395;
+  background: rgb(10 16 30 / 0.88);
+  font-size: 10px;
 }
 .interior-right .hud-window {
   width: 100%;
@@ -1350,6 +1386,17 @@ button.hud-chip:hover {
 }
 .tc-row[data-sel] {
   background: color-mix(in oklab, var(--amber) 16%, transparent);
+}
+.tc-row[data-focus] {
+  box-shadow: inset 0 0 0 1px var(--amber);
+}
+.tc-symptom {
+  grid-column: -2 / -1;
+  padding-inline: 4px;
+  border: 1px solid currentColor;
+  color: #ffd395;
+  font-weight: bold;
+  line-height: 12px;
 }
 .tc-row[data-route] .tc-ln {
   color: #ff9be9;
