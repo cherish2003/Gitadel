@@ -1,4 +1,7 @@
-import { SCHEMA_VERSION, type CityModelInput, type Edge, type FileMetricsSchema, type FileRole, type PullRequest, type SymbolSummary, type TreeNode } from '../contract';
+import type { WorldSnapshot, WorldRelationship } from '../contract/world';
+import { buildWorld } from '../world/build';
+import { cityEdges, cityNodes } from '../world/city';
+import { SCHEMA_VERSION, type CityModelInput, type FileMetricsSchema, type FileRole, type PullRequest, type SymbolSummary } from '../contract';
 import type { z } from 'zod';
 import { classifyRole } from '../shared/file-role';
 import { extractFacts, type FileFacts, type ImportFact } from './extract';
@@ -76,6 +79,7 @@ export interface AnalysisStats {
 }
 
 export interface AnalysisResult {
+  world: WorldSnapshot;
   model: CityModelInput;
   /** Keyed by file id. */
   index: Map<string, FileIndexEntry>;
@@ -183,30 +187,29 @@ export async function analyzeRepository(snap: RepoSnapshot, opts: AnalyzeOptions
   );
   for (const w of work) if (w.spec.grammar === 'java') resolver.addJavaFile(w.path, w.facts?.pkg);
   const index = new Map<string, FileIndexEntry>();
-  const edgeWeight = new Map<string, { from: string; to: string; kind: Edge['kind']; weight: number }>();
-  const addEdge = (from: string, to: string, kind: Edge['kind']) => {
-    const key = `${from}>${to}`;
-    const e = edgeWeight.get(key);
-    if (e) {
-      e.weight++;
-      if (kind === 'test') e.kind = 'test';
-    } else edgeWeight.set(key, { from, to, kind, weight: 1 });
-  };
+  const links: WorldRelationship[] = [];
+  const diagnostics: WorldSnapshot['diagnostics'] = [];
   for (const w of work) {
-    const imports: Record<string, string[]> = {};
+    const imports: Record<string, string[]> = Object.create(null);
+    if (!w.facts) diagnostics.push({ fileId: w.id, reason: 'symbols-unavailable' });
+    if (w.facts?.parseErrors) diagnostics.push({ fileId: w.id, reason: 'syntax-errors' });
+    if ((w.facts?.symbols.length ?? 0) > maxSymbols) diagnostics.push({ fileId: w.id, reason: 'symbols-truncated' });
     if (w.spec.grammar) {
       const fam = familyOf(w.spec.grammar);
       for (const imp of w.imports) {
         const targets = resolver.resolve(w.path, fam, imp);
-        if (!targets.length) continue;
+        if (!targets.length) {
+          diagnostics.push({ fileId: w.id, reason: 'unresolved-import', detail: imp.spec, line: imp.line });
+          continue;
+        }
         imports[imp.spec] = targets;
-        for (const t of targets) addEdge(w.id, fileId(t), w.role === 'test' ? 'test' : 'import');
+        for (const t of targets) links.push({ from: w.id, to: fileId(t), kind: 'imports', evidence: { status: 'inferred', basis: 'static-resolution', source: { path: w.path, lines: [imp.line, imp.line] } } });
       }
-      if (w.role === 'test') for (const t of testSubjects(w.path, resolver, w.facts?.pkg)) addEdge(w.id, fileId(t), 'test');
+      if (w.role === 'test') for (const t of testSubjects(w.path, resolver, w.facts?.pkg)) links.push({ from: w.id, to: fileId(t), kind: 'candidate-test', evidence: { status: 'inferred', basis: 'test-name', source: { path: w.path } } });
     }
     index.set(w.id, { id: w.id, path: w.path, language: w.spec.name, ...(w.spec.grammar ? { grammar: w.spec.grammar } : {}), imports });
   }
-  const edges = [...edgeWeight.values()].map((e) => ({ from: e.from, to: e.to, kind: e.kind, weight: e.weight }));
+  const edges = cityEdges(links, new Set(work.filter(w => w.role === 'test').map(w => w.id)));
   // how close each file is to a test: 1 = imported by a test, 2-3 = through other imports
   const testDepth = new Map<string, number>();
   const importsOf = new Map<string, string[]>();
@@ -311,23 +314,10 @@ export async function analyzeRepository(snap: RepoSnapshot, opts: AnalyzeOptions
   });
 
   // ---------------------------------------------------------------- tree
-  const nodes: TreeNode[] = [{ id: 'root', parentId: null, path: '', name: snap.name, kind: 'dir' }];
-  const dirs = new Set<string>();
-  const ensureDir = (dir: string): string => {
-    if (!dir) return 'root';
-    if (!dirs.has(dir)) {
-      dirs.add(dir);
-      const slash = dir.lastIndexOf('/');
-      const parent = ensureDir(slash < 0 ? '' : dir.slice(0, slash));
-      nodes.push({ id: dirId(dir), parentId: parent, path: dir, name: dir.slice(slash + 1), kind: 'dir' });
-    }
-    return dirId(dir);
-  };
-  for (const w of work) {
-    const slash = w.path.lastIndexOf('/');
-    const parent = ensureDir(slash < 0 ? '' : w.path.slice(0, slash));
-    nodes.push({ id: w.id, parentId: parent, path: w.path, name: w.path.slice(slash + 1), kind: 'file' });
-  }
+  const world = buildWorld({ ...snap, generatedAt: iso(now) }, work.map((w, i) => ({
+    id: w.id, path: w.path, symbols: metrics[i].symbols,
+  })), links, diagnostics);
+  const nodes = cityNodes(world);
 
   // ---------------------------------------------------------------- languages, people, timeline, pull requests
   const languages: Record<string, number> = {};
@@ -399,5 +389,5 @@ export async function analyzeRepository(snap: RepoSnapshot, opts: AnalyzeOptions
     ...(pullRequests ? { activity: { pullRequests } } : {}),
   };
   progress('City model ready', 1);
-  return { model, index, stats: { files: work.length, parsed, parseErrors, symbols: symbolCount, edges: edges.length, ms: Date.now() - t0 } };
+  return { world, model, index, stats: { files: work.length, parsed, parseErrors, symbols: symbolCount, edges: edges.length, ms: Date.now() - t0 } };
 }

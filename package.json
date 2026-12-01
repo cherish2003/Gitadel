@@ -1,6 +1,6 @@
 {
   "name": "gitadel",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "Explore repository architecture and software quality as an interactive city.",
@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "lint": "eslint .",
+    "world": "node --import tsx scripts/export-world.ts",
     "schema": "node --import tsx scripts/export-schema.ts",
     "mock": "node --import tsx scripts/generate-mock.ts",
     "server": "node --import tsx server/main.ts",

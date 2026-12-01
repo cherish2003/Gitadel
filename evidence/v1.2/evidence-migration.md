@@ -1,0 +1,2 @@
+# Evidence folder migration
+On 2026-12-01 the owner requested milestone records within the two unpublished checkpoints. Codex verified the remote main tip at `079b80e`, split the previous ledger by milestone, retained recorded model settings, added repository-wide agent instructions, and checked local Markdown file targets at each replacement checkpoint. Application source was outside this edit. Original local checkpoint IDs were `bedaeda` and `752c0bd`.

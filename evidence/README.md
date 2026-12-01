@@ -4,5 +4,7 @@
 - [Recorded settings and model preferences](model-settings.md)
 - [Post-MVP development](v1.1/development.md)
 - [Tactical coding match](v1.1/tactical-match.md)
+- [Genesis baseline and verification](v1.2/genesis.md)
+- [Evidence migration](v1.2/evidence-migration.md)
 
 Agents: follow the [repository evidence rules](../AGENTS.md#codex-evidence) before committing.

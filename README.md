@@ -4,6 +4,20 @@ Explore a repository as an interactive city. Files are buildings, folders are di
 
 **v1.0 is the runnable MVP.** The city, repository analysis, training modes, and change-impact checklist are available. More features are planned, and publication and hosted CI verification are still pending.
 
+## Genesis · v1.2 local preview
+
+Export the committed HEAD of a local Git repository as a source-linked software world. Run this from Gitadel after installing dependencies:
+
+```sh
+npm run --silent world -- /path/to/repository > /tmp/world.json
+```
+
+The snapshot includes revision, entities, relationships, citations, and analysis diagnostics. Existing city views use the same file hierarchy and dependency facts. See the [contract](docs/contract.md#software-world-snapshot-10) and [Genesis verification](docs/releases/v1.2.md).
+
+## Tactical coding · v1.1 preview
+
+Choose **♜ tactical coding** in the city toolbar or open `/?preset=small&tactics`. Spend effort on engineering moves, let Gitadel generate the practice service, and face three events with executed checks and a move history. Read the [match rules and limits](docs/tactical-coding.md).
+
 ## Run locally
 
 Install Node.js 24 or 26, then run:

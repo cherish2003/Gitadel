@@ -173,3 +173,20 @@ city, and Bug Hunts for mock cities.
 | URL | `http://localhost:5173/?model=https://backend.example/acme/repo/city.json` (CORS must allow the app origin) |
 | File | Drag & drop a `.json` onto the map, or use Settings → *open local file* |
 | Mock | `?preset=small\|medium\|large&seed=7` |
+
+## Software world snapshot 1.0
+
+Genesis adds `world` to the shared `analyzeRepository` return value. Node and browser ingestion continue to consume its `model` property. Product version 1.2.0, WorldSnapshot schema 1.0, and CityModel schema 1.3 have independent versions. Validate serialized snapshots with `parseWorld(unknown)`. The [JSON Schema](../contract/world-snapshot.schema.json) describes wire fields. The runtime validator also checks relationship endpoints, identity uniqueness, rooted containment, evidence citations, line ordering and event revision consistency.
+
+A snapshot identifies the repository by owner/name and the revision by commit ID when supplied. A null revision means the input has no known commit. All evidence paths are repository relative. The root uses the empty path. Symbol citations use inclusive one-based line numbers. IDs are local to one repository: inventory paths identify files and directories, and a file ID paired with the analyzer's qualified local symbol ID identifies a declaration. Moving a declaration between files, renaming it, or reordering duplicate declarations can change its ID.
+
+| Fact | Evidence and interpretation |
+| --- | --- |
+| Inventory and containment | Observed from the input tree or parsed declaration nesting. |
+| Imports | Syntax supplies a source line. The target is inferred by the static resolver. Multiple occurrences may connect the same endpoints. |
+| Candidate test subject | Inferred from naming or package conventions. An observed test declaration records syntax only. Neither establishes executed coverage. |
+| Missing evidence | Diagnostics flag unavailable symbols, partial parses, truncated summaries, and unresolved imports (including external dependencies). |
+| Events | A generated snapshot carries a typed creation event at its generation time and revision. |
+| Extension entities | The contract admits API, service, database and infrastructure kinds. Future producers must supply evidence. |
+
+The city adapter projects repository/directory/file containment into legacy nodes. It groups import and candidate-test links into weighted roads with the existing test-role rule. History, metrics, contributors, and activity still come from the analyzer. The city worker continues to receive its existing transfer payload. Semantic snapshots contain metadata and citations. Source text is read from the referenced revision separately.
