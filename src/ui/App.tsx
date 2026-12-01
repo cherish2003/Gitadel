@@ -6,6 +6,7 @@ import { CityView } from './CityView';
 import { CommandPalette } from './CommandPalette';
 import { Blocks, HudWindow } from './Hud';
 import { Interior } from './interior/Interior';
+import { Tactics } from './tactics/Tactics';
 import { Defend } from './defend/Defend';
 import * as defend from '../defend/store';
 import { openDefend } from '../defend/store';
@@ -43,6 +44,7 @@ export function App() {
   const status = useApp((s) => s.status);
   const inside = useApp((s) => s.interior !== null);
   const playing = useGame((s) => s.mode !== null);
+  const [tacticsOpen, setTacticsOpen] = useState(false);
   const [dragging, setDragging] = useState(false);
   const routed = useRef(false);
 
@@ -50,14 +52,15 @@ export function App() {
     loadCity(initialSource());
   }, []);
 
-  // ?train opens the training grounds, ?puzzle=<id> (or daily) starts a puzzle, ?defend[=<level>] opens Defend,
+  // ?tactics opens the tactical coding match; ?train opens the training grounds, ?puzzle=<id> (or daily) starts a puzzle, ?defend[=<level>] opens Defend,
   // ?siege[=<seed>] and ?raid[=<seed>] open the games
   useEffect(() => {
     if (status !== 'ready' || routed.current) return;
     routed.current = true;
     const q = new URLSearchParams(window.location.search);
     const puzzle = q.get('puzzle');
-    if (puzzle) void training.startPuzzle(puzzle);
+    if (q.has('tactics')) setTacticsOpen(true);
+    else if (puzzle) void training.startPuzzle(puzzle);
     else if (q.has('train')) void training.openTraining();
     else if (q.has('defend')) openDefend(q.get('defend') || undefined);
     else if (q.has('siege')) openSiege({ seed: seedParam(q.get('siege')) });
@@ -80,7 +83,7 @@ export function App() {
       }}
     >
       <CityView />
-      {status === 'ready' && !inside && !playing ? <Hud /> : null}
+      {status === 'ready' && !inside && !playing ? <Hud onTactics={() => setTacticsOpen(true)} /> : null}
       {inside ? <Interior /> : playing ? null : <Tooltip />}
       <Game />
       <CommandPalette />
@@ -89,13 +92,14 @@ export function App() {
       <LoadingScreen />
       <RepoPanel />
       <Defend />
+      {tacticsOpen && status === 'ready' ? <Tactics onClose={() => setTacticsOpen(false)} /> : null}
       <PerfOverlay />
       {dragging ? <div className="drop-hint">drop a CityModel json to build its city</div> : null}
     </div>
   );
 }
 
-function Hud() {
+function Hud({ onTactics }: { onTactics: () => void }) {
   const highlight = useApp((s) => s.highlight);
   const set = useApp((s) => s.set);
   const session = useApp((s) => s.session);
@@ -106,6 +110,7 @@ function Hud() {
         <LensPanel />
       </div>
       <div className="hud-top">
+        <button className="hud-btn" onClick={onTactics}>♜ tactical coding</button>
         <button type="button" className="g-play g-play--siege" onClick={() => openSiege()} data-testid="open-siege" title="Siege: defend this codebase from the bugs every release brings">
           ⚔ Siege
         </button>

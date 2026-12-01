@@ -254,3 +254,7 @@ The games draw on top of the city (rules and the real lesson behind each one: [s
 
 In Siege the top bar shows the game's own resources instead: ⏱ dev-days (planning) or ⚡ on-call points (release),
 ❤ uptime and 👥 users. In Raid: production damage with the three star marks, the clock and 🪖 army points.
+
+## Tactical coding board
+
+The v1.1 preview uses three labeled service pieces: Gateway, Cache, and Catalog. A selected move outlines its target in gold and previews the changed behavior. The event timeline shows upcoming pressures and labels each resolved turn as held or damaged. Effort and trust show resource consequences. Generated code is an optional inspection panel, with additions highlighted; move history preserves the full source at each turn. This board represents the authored practice service, not measured properties of the loaded city.

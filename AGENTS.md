@@ -1,6 +1,6 @@
 # Gitadel agent instructions
 
-Gitadel maps software repositories to an interactive city for architecture exploration and engineering training. The [Codex Evidence Pack](CODEX_EVIDENCE_PACK.md) records lifecycle milestones and verification results.
+Gitadel maps software repositories to an interactive city for architecture exploration and engineering training. The [Codex Evidence Pack](evidence/README.md) records lifecycle milestones and verification results.
 
 ## Repository boundaries
 
@@ -45,7 +45,9 @@ Cover changes at their normal entry points. For a release, verify the production
 
 ## Codex evidence
 
-- Update the relevant lifecycle stage in [CODEX_EVIDENCE_PACK.md](CODEX_EVIDENCE_PACK.md) after implementation or verification work. Include affected files, observed results, and meaningful recovery steps.
+- Before work, read the evidence index and the target milestone records. Every agent records its own work in `evidence/v<version>/<session-or-task>.md`. Register it in `evidence/README.md`. Keep the root evidence pack as a submission pointer.
+- Before committing, stage the record and index alongside the work, check links and compare claims against observed output. Record UTC time, objective, stage, actual model and reasoning setting (unknown if unavailable), files, checks, results, failures, recovery and remaining limits. Append corrections with provenance. Keep secrets and private prompts out.
+- Update the relevant lifecycle stage in [evidence/README.md](evidence/README.md) after implementation or verification work. Include affected files, observed results, and meaningful recovery steps.
 - Record the model and tools actually used. Label preferred models and effort levels as recommendations; do not present them as session telemetry.
 - Use the challenge stages in order — Understand, Plan, Build, Test, Review, Document, Ship, and Automate — and record completed work accurately.
 - Keep lifecycle commits scoped to completed work and observed verification. Preserve accurate provenance when adapting existing code.
