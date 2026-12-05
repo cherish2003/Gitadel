@@ -1,6 +1,6 @@
 # Gitadel — Master Engineering Roadmap
 
-**Current workspace milestone:** v1.5 Citadel. [Release notes](docs/releases/v1.5.md).
+**Current workspace milestone:** v2.0 Awakening. [Release notes](docs/releases/v2.0.md).
 **Target vision:** Software as a playable, executable and continuously evolving world.
 
 ---

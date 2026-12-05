@@ -18,3 +18,7 @@ Run `npm run timekeeper -- <repo> <base> <head> report.html` and open the standa
 ## 1.5.0 · Citadel
 
 Run `npm run citadel -- <repo> <base> <head> review.html [coverage.info] [allowed-boundaries]`. Pass allowed top-level crossings as a quoted comma-separated list such as `app>lib,lib>shared`. The expandable report combines semantic changes with static import cycles, policy crossings, hotspots, co-change history, candidate test links and potentially affected importers. Optional LCOV line records are attributed to repository-relative paths.
+
+## 2.0.0 · Awakening
+
+Run `npm run workshop -- . HEAD` with Docker running. The local runner pins the Git commit, creates a detached no-checkout worktree, reads four fixed shipping-workshop blobs and sends them over stdin to the digest-pinned official Node container. The JSON receipt includes revision, durations, structured install/build/test/coverage/benchmark output and exit status. TypeScript is stripped and syntax checked. The fixture needs no downloaded dependencies.

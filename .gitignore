@@ -14,3 +14,6 @@ release/*
 *.local
 public/fixtures/*.json
 !public/fixtures/small.json
+
+__pycache__/
+*.pyc
