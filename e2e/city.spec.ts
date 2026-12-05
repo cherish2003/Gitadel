@@ -413,9 +413,14 @@ test('analyzes a GitHub repository in the browser (GitHub faked) and goes inside
   const errors = await boot(page, '?repo=acme/tiny');
   await expect(page.getByTestId('hud-console')).toContainText('analyzed in your browser');
   await expect(page.getByTestId('structure-count')).toHaveText('5');
-  const b = await app(page, ({ training }) => training.buildingOf('f:src/cart.ts'));
-  expect(b).toBeGreaterThanOrEqual(0);
-  await page.evaluate((i) => (window as unknown as { __gitadelApp: AppHandle }).__gitadelApp.actions.enterBuilding(i), b);
+  await page.getByRole('button', {name:'Cartographer',exact:true}).click();
+  const nav = page.getByRole('dialog',{name:'Cartographer'});
+  await nav.getByLabel('Search entities').fill('total');
+  await nav.getByRole('button',{name:'function · total · src/cart.ts'}).click();
+  await nav.getByRole('button',{name:'Bookmark entity',exact:true}).click();
+  await expect(nav.getByLabel('Bookmarks')).toContainText('total');
+  await nav.getByRole('button',{name:/src\/cart.ts · L3/}).first().click();
+  await expect(page.locator('.tc-row[data-focus="true"]')).toContainText('export function total');
   await expect(page.getByTestId('interior')).toContainText('analyzed in the browser');
   await expect(page.getByTestId('floor-head')).toContainText('total');
   await expect(page.getByTestId('tracks-code').locator('.tc-station[data-kind="loop"]')).toHaveCount(1);

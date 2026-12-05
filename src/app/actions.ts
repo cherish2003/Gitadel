@@ -31,11 +31,11 @@ async function analyzeGithub(source: Extract<Source, { kind: 'github' }>, signal
     setDetailProvider(null);
     releaseBrowserCity();
     const modelUrl = await analyzeOnServer(label, ref, (stage, f) => progress(stage, f * ANALYSIS_SHARE), signal);
-    return { req: { type: 'load-url', url: new URL(modelUrl, window.location.href).href }, ingest: { via: 'server', repo: label, warnings: [] } };
+    return { req: { type: 'load-url', url: new URL(modelUrl, window.location.href).href }, ingest: { via: 'server', worldUrl: new URL('world', new URL(modelUrl, window.location.href)).href, repo: label, warnings: [] } };
   }
   const res = await analyzeInBrowser(repo.owner, repo.name, { ref, token: githubToken() || undefined, signal, onProgress: (stage, f) => progress(stage, f * ANALYSIS_SHARE) });
   setDetailProvider(browserDetail);
-  return { req: { type: 'load-object', model: res.model }, ingest: { via: 'browser', repo: label, warnings: res.warnings, stats: res.stats } };
+  return { req: { type: 'load-object', model: res.model }, ingest: { via: 'browser', world: res.world, repo: label, warnings: res.warnings, stats: res.stats } };
 }
 
 /** Loads a city from a source (mock preset, URL, local JSON or a GitHub repository) and hands it to the engine. */
@@ -160,7 +160,7 @@ export async function enterBuilding(b: number, opts: { symbolId?: string; line?:
   }
   const { floors } = floorsOf(res.detail);
   const atLine = opts.line ? floors.filter((f) => f.lines[0] <= opts.line! && opts.line! <= f.lines[1]).sort((x, y) => x.lines[1] - x.lines[0] - (y.lines[1] - y.lines[0]))[0] : undefined;
-  const symbol = (opts.symbolId && floors.some((f) => f.symbolId === opts.symbolId) ? opts.symbolId : undefined) ?? atLine?.symbolId ?? floors[riskiestFloor(floors)]?.symbolId ?? null;
+  const symbol = (opts.symbolId && floors.some((f) => f.symbolId === opts.symbolId) ? opts.symbolId : undefined) ?? atLine?.symbolId ?? (opts.line ? null : floors[riskiestFloor(floors)]?.symbolId) ?? null;
   useApp.getState().set({ interior: { building: b, status: 'ready', detail: res.detail, source: res.source, warnings: res.warnings, symbol, node: null, line: opts.line ?? 0 } });
 }
 

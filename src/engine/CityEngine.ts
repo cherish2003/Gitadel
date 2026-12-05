@@ -531,6 +531,13 @@ export class CityEngine {
         a = 255;
         let rgb: [number, number, number] | null = c;
         switch (lens) {
+          case 'complexity': {
+            let peak = 0;
+            for (let j = data.symbols.offset[i]; j < data.symbols.offset[i+1]; j++) peak = Math.max(peak, data.symbols.complexity[j]);
+            if (!peak || v.commit !== null) rgb = hexToRgb(NO_DATA_COLOR);
+            else sampleRamp(DEBT_RAMP, Math.min(1,(peak-1)/19), c);
+            break;
+          }
           case 'debt':
             sampleRamp(DEBT_RAMP, v.debt[i] / 100, c);
             break;

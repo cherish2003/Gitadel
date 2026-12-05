@@ -4,6 +4,10 @@ Explore a repository as an interactive city. Files are buildings, folders are di
 
 **v1.0 is the runnable MVP.** The city, repository analysis, training modes, and change-impact checklist are available. More features are planned, and publication and hosted CI verification are still pending.
 
+## Cartographer · v1.3
+
+Choose **Cartographer → Explore Gitadel source sample** for an offline guided starting point. [Navigation guide](docs/releases/v1.3.md).
+
 ## Genesis · v1.2 local preview
 
 Export the committed HEAD of a local Git repository as a source-linked software world. Run this from Gitadel after installing dependencies:

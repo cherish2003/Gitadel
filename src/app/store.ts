@@ -18,6 +18,8 @@ export type Source =
 
 /** How the current city was analyzed (shown in the HUD with any caveats). */
 export interface IngestInfo {
+  world?: import('../contract/world').WorldSnapshot;
+  worldUrl?: string;
   via: 'server' | 'browser';
   repo: string;
   warnings: string[];

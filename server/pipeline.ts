@@ -60,7 +60,7 @@ export async function runAnalysis(job: Job, deps: PipelineDeps, report: (stage: 
 
     const pool = await parsers();
     const base = `${config.publicUrl}${cityPath(job.owner, job.name, sha)}`;
-    const { model, index, stats } = await analyzeRepository(
+    const { model, world, index, stats } = await analyzeRepository(
       {
         owner: job.owner,
         name: job.name,
@@ -98,6 +98,7 @@ export async function runAnalysis(job: Job, deps: PipelineDeps, report: (stage: 
       ref: job.ref,
       files: stats.files,
       stats: { ...stats, commits: history.commits.length, historyTruncated: history.truncated ?? false, skippedFiles: skipped, pullRequests: pullRequests.length },
+      world: gzipSync(JSON.stringify(world)),
       model: gzipSync(JSON.stringify(model)),
       sources,
     });

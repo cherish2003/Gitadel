@@ -49,6 +49,7 @@ export interface NewResult {
   stats: Record<string, unknown>;
   /** gzip-compressed CityModel JSON. */
   model: Uint8Array;
+  world?: Uint8Array;
   /** gzip-compressed source text per file (for on-demand FileDetail). */
   sources: { fileId: string; path: string; language: string; imports: Record<string, string[]>; text: Uint8Array }[];
 }
@@ -68,6 +69,7 @@ CREATE TABLE IF NOT EXISTS results (
   key TEXT PRIMARY KEY, owner TEXT NOT NULL, name TEXT NOT NULL, sha TEXT NOT NULL, ref TEXT NOT NULL,
   created_at INTEGER NOT NULL, files INTEGER NOT NULL, stats TEXT NOT NULL, model BLOB NOT NULL
 );
+CREATE TABLE IF NOT EXISTS worlds (key TEXT PRIMARY KEY, data BLOB NOT NULL);
 CREATE TABLE IF NOT EXISTS sources (
   result_key TEXT NOT NULL, file_id TEXT NOT NULL, path TEXT NOT NULL, language TEXT NOT NULL,
   imports TEXT NOT NULL, text BLOB NOT NULL, PRIMARY KEY (result_key, file_id)
@@ -216,6 +218,8 @@ export class Store {
         JSON.stringify(r.stats),
         r.model,
       );
+      db.prepare('DELETE FROM worlds WHERE key = ?').run(key);
+      if (r.world) db.prepare('INSERT INTO worlds VALUES (?, ?)').run(key, r.world);
       const insert = db.prepare('INSERT INTO sources (result_key, file_id, path, language, imports, text) VALUES (?, ?, ?, ?, ?, ?)');
       for (const s of r.sources) insert.run(key, s.fileId, s.path, s.language, JSON.stringify(s.imports), s.text);
       db.exec('COMMIT');
@@ -235,6 +239,10 @@ export class Store {
   model(key: string): Uint8Array | null {
     const r = this.db.prepare('SELECT model FROM results WHERE key = ?').get(key) as Row | undefined;
     return r ? (r.model as Uint8Array) : null;
+  }
+
+  world(key: string): Uint8Array | null {
+    return this.db.prepare('SELECT data FROM worlds WHERE key = ?').get(key)?.data as Uint8Array ?? null;
   }
 
   listResults(limit = 30): ResultMeta[] {

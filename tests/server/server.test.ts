@@ -1,3 +1,4 @@
+import { parseWorld } from '../../src/contract/world';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -122,6 +123,9 @@ describe('API + worker', () => {
     const model = JSON.parse(gunzipSync(Buffer.from(await gz.arrayBuffer())).toString('utf8'));
     const plain = await (await app.request(done.modelUrl)).json();
     expect(plain).toEqual(model);
+    const snapshot = parseWorld(await (await app.request(done.modelUrl.replace(/model$/, 'world'))).json());
+    expect(snapshot.revision).toBe(job.repo.sha);
+    expect(snapshot.entities).toContainEqual(expect.objectContaining({kind: 'function', name: 'total'}));
     const v = validateCityModel(model);
     expect(v.errors).toEqual([]);
     expect(v.model!.repo.detailUrl).toBe(`/api/cities/acme/tiny/${job.repo.sha}/files/{id}`);

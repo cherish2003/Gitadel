@@ -6,6 +6,7 @@ import { CityView } from './CityView';
 import { CommandPalette } from './CommandPalette';
 import { Blocks, HudWindow } from './Hud';
 import { Interior } from './interior/Interior';
+import { Cartographer } from './Cartographer';
 import { Tactics } from './tactics/Tactics';
 import { Defend } from './defend/Defend';
 import * as defend from '../defend/store';
@@ -100,6 +101,7 @@ export function App() {
 }
 
 function Hud({ onTactics }: { onTactics: () => void }) {
+  const [mapOpen, openMap] = useState(false);
   const highlight = useApp((s) => s.highlight);
   const set = useApp((s) => s.set);
   const session = useApp((s) => s.session);
@@ -109,7 +111,10 @@ function Hud({ onTactics }: { onTactics: () => void }) {
         {session ? <MissionPanel /> : <ScanPanel />}
         <LensPanel />
       </div>
+      <button className="cartographer-mobile hud-btn" onClick={() => openMap(true)}>Cartographer</button>
+      {mapOpen && <Cartographer close={() => openMap(false)} />}
       <div className="hud-top">
+        <button className="hud-btn" onClick={() => openMap(true)}>Cartographer</button>
         <button className="hud-btn" onClick={onTactics}>♜ tactical coding</button>
         <button type="button" className="g-play g-play--siege" onClick={() => openSiege()} data-testid="open-siege" title="Siege: defend this codebase from the bugs every release brings">
           ⚔ Siege

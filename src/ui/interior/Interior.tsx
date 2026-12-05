@@ -159,6 +159,10 @@ function InteriorBody({ data, it, detail, session }: { data: CityData; it: Inter
         {bh && (clues.length > 0 || symptomLine !== undefined) ? (
           <ClueBar clues={clues} layout={layout} selected={node} symptomLine={symptomLine} />
         ) : null}
+        {layout.stations.length > 1 && <label>Jump to control-flow station <select value={node ?? ''} onChange={e => {
+          const station = layout.stations.find(s => s.node === e.target.value);
+          if (station) selectStation(station.node, station.from);
+        }}><option value="">Choose station</option>{layout.stations.map(s => <option key={s.node} value={s.node}>{s.kind} · line {s.from}</option>)}</select></label>}
         <TracksCode layout={layout} source={detail.source} coverage={detail.coverage} issues={detail.issues} selected={node} focusLine={it.line} onSelect={selectStation} overlay={overlay} />
       </main>
       <aside className="interior-right">

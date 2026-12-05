@@ -9,7 +9,7 @@ export type IngestRequest =
 
 export type IngestResponse =
   | { type: 'progress'; stage: string; fraction: number }
-  | { type: 'model'; model: CityModelInput; warnings: string[]; stats: AnalysisStats }
+  | { type: 'model'; model: CityModelInput; world: import('../contract/world').WorldSnapshot; warnings: string[]; stats: AnalysisStats }
   | { type: 'error'; message: string }
   | { type: 'detail'; reqId: number; detail?: FileDetailInput; error?: string };
 
@@ -49,7 +49,7 @@ ctx.onmessage = async (ev) => {
     const res = await analyzeRepository(fetched.snapshot, { parsers: await ready, onProgress: (stage, f) => progress(stage, 0.6 + f * 0.4) });
     texts = fetched.texts;
     index = res.index;
-    ctx.postMessage({ type: 'model', model: res.model, warnings: fetched.warnings, stats: res.stats });
+    ctx.postMessage({ type: 'model', model: res.model, world: res.world, warnings: fetched.warnings, stats: res.stats });
   } catch (err) {
     ctx.postMessage({ type: 'error', message: err instanceof GitHubError || err instanceof Error ? err.message : String(err) });
   }

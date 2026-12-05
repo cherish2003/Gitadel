@@ -1,4 +1,4 @@
-export const LENS_IDS = ['none', 'debt', 'exposure', 'churn', 'coverage', 'ownership', 'busFactor', 'age', 'language'] as const;
+export const LENS_IDS = ['none', 'debt', 'exposure', 'churn', 'coverage', 'ownership', 'busFactor', 'age', 'language', 'complexity'] as const;
 export type LensId = (typeof LENS_IDS)[number];
 
 export type Ramp = readonly (readonly [number, string])[];
@@ -52,6 +52,11 @@ export const LENSES: Record<LensId, LensDef> = {
     icon: '🏰',
     description: 'Natural look: materials show maturity, condition shows technical debt.',
     legend: [],
+  },
+  complexity: {
+    id: 'complexity', label: 'Complexity', icon: '⑂',
+    description: 'Highest reported function complexity at HEAD. More independent control-flow paths mean more cases to inspect. Grey means no symbol summary.',
+    ramp: DEBT_RAMP, legend: [{ color: '#2e7d32', label: '1 path' }, { color: '#6a1b9a', label: '20+ paths' }, { color: NO_DATA_COLOR, label: 'unknown' }],
   },
   debt: {
     id: 'debt',

@@ -1,0 +1,11 @@
+.cartographer { pointer-events:auto; width:min(54rem,94vw); max-height:85vh; overflow:auto; padding:1.5rem; border:1px solid #79999a; border-radius:12px; background:#142432; color:#e2eeed; font:15px/1.5 Nunito,sans-serif }
+.cartographer::backdrop { background:#061018be }
+.cartographer header { display:flex; justify-content:space-between; align-items:center }
+.cartographer button,.cartographer input,.cartographer select { background:#253d49; color:inherit; border:1px solid #719094; border-radius:5px; padding:.35rem .65rem; margin:.2rem; font:inherit }
+.cartographer section { border-left:3px solid #85d5bd; padding:.6rem 1rem; margin:1rem 0; background:#1c313e }
+.cartographer li { padding:.35rem 0; overflow-wrap:anywhere }
+.cartographer h3 { margin:.4rem 0 }
+
+.cartographer pre { overflow:auto; max-height:40vh }
+.cartographer-mobile { display:none }
+@media (max-width:760px) { .cartographer-mobile { display:block; position:absolute; right:.6rem; top:.6rem; pointer-events:auto; z-index:2 } }

@@ -8,3 +8,5 @@
 - [Evidence migration](v1.2/evidence-migration.md)
 
 Agents: follow the [repository evidence rules](../AGENTS.md#codex-evidence) before committing.
+
+- [Cartographer implementation and verification](v1.3/cartographer.md)

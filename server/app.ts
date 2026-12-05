@@ -183,6 +183,12 @@ export function createApp(deps: AppDeps): Hono {
     return gz ? sendGz(c, gz) : c.json({ error: 'No city for this commit; POST /api/analyses first' }, 404);
   });
 
+  app.get('/api/cities/:owner/:name/:sha/world', (c) => {
+    const { owner, name, sha } = c.req.param();
+    const gz = store.world(resultKey(owner, name, sha));
+    return gz ? sendGz(c, gz) : c.json({ error: 'Semantic snapshot unavailable for this revision' }, 404);
+  });
+
   // FileDetail, built on first request from the stored source and cached
   app.get('/api/cities/:owner/:name/:sha/files/:fileId{.+}', async (c) => {
     const { owner, name, sha } = c.req.param();

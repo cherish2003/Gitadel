@@ -129,7 +129,7 @@ export function analyzeInBrowser(
   owner: string,
   name: string,
   opts: { ref?: string; token?: string; limits?: Partial<BrowserLimits>; onProgress: (stage: string, fraction: number) => void; signal: AbortSignal },
-): Promise<{ model: CityModelInput; warnings: string[]; stats: AnalysisStats }> {
+): Promise<{ model: CityModelInput; world: import('../contract/world').WorldSnapshot; warnings: string[]; stats: AnalysisStats }> {
   releaseBrowserCity();
   const worker = new Worker(new URL('./ingest.worker.ts', import.meta.url), { type: 'module' });
   ingest = worker;
@@ -143,7 +143,7 @@ export function analyzeInBrowser(
     worker.onmessage = (ev: MessageEvent<IngestResponse>) => {
       const msg = ev.data;
       if (msg.type === 'progress') opts.onProgress(msg.stage, msg.fraction);
-      else if (msg.type === 'model') resolve({ model: msg.model, warnings: msg.warnings, stats: msg.stats });
+      else if (msg.type === 'model') resolve({ model: msg.model, world: msg.world, warnings: msg.warnings, stats: msg.stats });
       else if (msg.type === 'error') fail(new Error(msg.message));
       else if (msg.type === 'detail') {
         const p = pending.get(msg.reqId);
