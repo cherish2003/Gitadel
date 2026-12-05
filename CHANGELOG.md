@@ -22,3 +22,7 @@ Run `npm run citadel -- <repo> <base> <head> review.html [coverage.info] [allowe
 ## 2.0.0 · Awakening
 
 Run `npm run workshop -- . HEAD` with Docker running. The local runner pins the Git commit, creates a detached no-checkout worktree, reads four fixed shipping-workshop blobs and sends them over stdin to the digest-pinned official Node container. The JSON receipt includes revision, durations, structured install/build/test/coverage/benchmark output and exit status. TypeScript is stripped and syntax checked. The fixture needs no downloaded dependencies.
+
+## 2.1.0 · Commander
+
+Run `npm run move -- . repair /tmp/move.json` (or scout / fortify). Open the neighboring .html receipt for live stage history, diff and executed checks. Review the exact patch at the terminal and enter APPLY to change the scoped file. Any other response rejects. Use `npm run move -- . rollback /tmp/move.json` to reverse an applied patch. Start with a clean target. Each receipt filename is single-use.

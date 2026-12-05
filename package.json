@@ -1,6 +1,6 @@
 {
   "name": "gitadel",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "description": "Explore repository architecture and software quality as an interactive city.",
@@ -26,7 +26,8 @@
     "screenshot": "node --import tsx scripts/shot.ts",
     "timekeeper": "node --import tsx scripts/timekeeper.ts",
     "citadel": "node --import tsx scripts/citadel.ts",
-    "workshop": "python3 tools/workshop/runtime.py"
+    "workshop": "python3 tools/workshop/runtime.py",
+    "move": "python3 tools/workshop/commander.py"
   },
   "dependencies": {
     "@fontsource/lilita-one": "^5.3.0",
