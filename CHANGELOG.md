@@ -14,3 +14,7 @@ Explore entities, incoming and outgoing relationships, bookmarks and source cita
 ## 1.4.0 · Timekeeper
 
 Run `npm run timekeeper -- <repo> <base> <head> report.html` and open the standalone report. Pass local pull-request refs or a merge base and head to review a PR. Expand the history, entity, relationship, complexity and co-change sections. The shared analyzer reads pinned Git blobs. Exact-content renames retain file identity in comparison; edited renames remain uncertain. Replay lists commit IDs and source paths. Co-change excludes commits touching over 50 files.
+
+## 1.5.0 · Citadel
+
+Run `npm run citadel -- <repo> <base> <head> review.html [coverage.info] [allowed-boundaries]`. Pass allowed top-level crossings as a quoted comma-separated list such as `app>lib,lib>shared`. The expandable report combines semantic changes with static import cycles, policy crossings, hotspots, co-change history, candidate test links and potentially affected importers. Optional LCOV line records are attributed to repository-relative paths.
