@@ -1,6 +1,6 @@
 # Gitadel — Master Engineering Roadmap
 
-**Current workspace milestone:** v1.3 Cartographer · implemented and verified locally, pending release review. See [v1.2 results](docs/releases/v1.2.md) and the canonical [evidence ledger](evidence/README.md). Later versions remain planned.
+**Current workspace milestone:** v1.4 Timekeeper. [Release notes](docs/releases/v1.4.md).
 **Target vision:** Software as a playable, executable and continuously evolving world.
 
 ---
